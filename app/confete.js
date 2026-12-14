@@ -16,11 +16,9 @@ export default function Confete() {
   useEffect(() => {
     if (terminou) return;
 
-    // Respeita quem prefere menos animação: nem carrega o confete.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTerminou(true);
-      return;
-    }
+    // Respeita quem prefere menos animação: sem tamanho definido, o confete
+    // nem é carregado.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let quadro = null;
 
@@ -34,8 +32,7 @@ export default function Confete() {
 
     // O confete é decorativo: só começa quando o navegador estiver ocioso
     // (ou após 1s), deixando a hidratação e as interações em primeiro lugar.
-    const agendar =
-      window.requestIdleCallback ?? ((cb) => setTimeout(cb, 1));
+    const agendar = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 1));
     const cancelarAgendamento = window.cancelIdleCallback ?? clearTimeout;
 
     const agendamento = agendar(

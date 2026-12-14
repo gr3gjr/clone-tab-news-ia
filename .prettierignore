@@ -1,0 +1,5 @@
+# node_modules e os arquivos do .gitignore já são ignorados por padrão.
+package-lock.json
+out
+build
+next-env.d.ts
